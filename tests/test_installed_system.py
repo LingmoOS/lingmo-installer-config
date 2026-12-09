@@ -58,6 +58,21 @@ class InstalledSystem(unittest.TestCase):
         seq=sequence[1]["exec"]
         self.assertLess(seq.index("sources-media-unmount"),seq.index("sources-final"));self.assertLess(seq.index("sources-final"),seq.index("umount"))
 
+    def test_packagechooser_keeps_only_normal_install(self):
+        chooser=yaml.safe_load((SOURCE/"calamares/modules/packagechooser.conf").read_text())
+        self.assertEqual(chooser["default"],"normal")
+        self.assertEqual([item["id"] for item in chooser["items"]],["normal"])
+        item=chooser["items"][0]
+        self.assertEqual(item["name[zh_CN]"],"常规安装")
+        self.assertTrue((SOURCE/"calamares/branding/lingmo"/item["screenshot"]).exists())
+        keys={key for key in item if key.startswith("name[")}
+        for catalog in (SOURCE.parent/"lingmo-installer/lang").glob("calamares_*.ts"):
+            lang=catalog.name[len("calamares_"):-len(".ts")]
+            if lang=="ja-Hira":
+                continue
+            base=lang.split("@")[0].split("_")[0]
+            self.assertTrue(f"name[{lang}]" in keys or f"name[{base}]" in keys, lang)
+
     def test_installed_desktop_uses_initial_setup_session(self):
         installer=SOURCE.parent/"lingmo-installer/src/modules/displaymanager/main.py"
         tree=ast.parse(installer.read_text());klass=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=="DMlingmodm")
