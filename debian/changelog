@@ -1,3 +1,12 @@
+lingmo-installer-config (5.1.1+lingmo5u3) unstable; urgency=medium
+
+  * Add immutable A/B slot installer modules: mount the overlay target,
+    write the squashfs payload into slot A, persist slot metadata and
+    generate the GRUB A/B menu directly (grub-mkconfig cannot probe an
+    overlay root). Writable /var and /home stay on the /data partition.
+
+ -- Lingmo OS Team <team@lingmo.org>  Thu, 10 Dec 2026 10:00:00 +0800
+
 lingmo-installer-config (5.1.0+lingmo5u3) unstable; urgency=medium
 
   * Workspace version rotation: lingmo-installer-config is at PATCH 18, so

@@ -1,0 +1,6 @@
+---
+type: job
+name: lingmoslotgrub
+interface: python
+script: main.py
+noconfig: true
