@@ -48,7 +48,6 @@ def _mount_target(payload):
 
     lower = tempfile.mkdtemp(prefix="lingmo-lower-")
     data_dir = tempfile.mkdtemp(prefix="lingmo-data-")
-    overlay = tempfile.mkdtemp(prefix="lingmo-overlay-")
     target = tempfile.mkdtemp(prefix="calamares-root-")
     mounted = []
 
@@ -78,9 +77,8 @@ def _mount_target(payload):
         _must([
             "mount", "-t", "overlay", "overlay",
             "-o", "lowerdir=%s,upperdir=%s,workdir=%s" % (lower, upper, work),
-            overlay,
+            target,
         ])
-        _must(["mount", "--move", overlay, target])
         mounted.append(target)
 
         for directory in (
